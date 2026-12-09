@@ -1,0 +1,15 @@
+name: "Rate Joke Action"
+description: "Rates a joke using GitHub Models"
+inputs:
+  joke:
+    description: "The joke to be rated"
+    required: true
+  github-token:
+    description: "GitHub token for authentication"
+    required: true
+outputs:
+  joke-rating:
+    description: "Rating for the joke"
+runs:
+  using: "node20"
+  main: "dist/index.js"
