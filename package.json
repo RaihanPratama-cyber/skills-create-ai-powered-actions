@@ -10,7 +10,8 @@
   "dependencies": {
     "@actions/core": "^1.11.1",
     "@vercel/ncc": "^0.38.4",
-    "openai": "^7.71.0"
+    "openai": "^7.71.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@github/local-action": "^6.0.2"
