@@ -4,12 +4,12 @@ inputs:
   joke:
     description: "The joke to be rated"
     required: true
-  github-token:
-    description: "GitHub token for authentication"
-    required: true
+  token:
+    description: "Personal access token to be used for GitHub Models API call"
+    default: ${{ github.token }}
 outputs:
-  joke-rating:
-    description: "Rating for the joke"
+  result:
+    description: "AI-generated joke evaluation"
 runs:
-  using: "node20"
-  main: "dist/index.js"
+  using: node24
+  main: dist/index.js

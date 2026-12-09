@@ -1,0 +1,18 @@
+const OpenAI = require("openai");
+async function rateJoke(joke, token) {
+  const endpoint = "https://models.github.ai/inference";
+  const client = new OpenAI({ baseURL: endpoint, apiKey: token });
+  const response = await client.chat.completions.create({
+    messages: [
+      {
+        role: "system",
+        content: "You are a helpful assistant that evaluates jokes. Assess whether the input is actually a joke, and if so, rate its humor quality, creativity, and delivery. Respond briefly and include a numeric overall rating from 0-10.",
+      },
+      { role: "user", content: `Please rate this joke: "${joke}"` },
+    ],
+    model: "openai/gpt-4.1-mini",
+  });
+  if (response && response.choices) { return response.choices[0].message.content; }
+  return typeof response === "string" ? response.trim() : JSON.stringify(response);
+}
+module.exports = { rateJoke };
