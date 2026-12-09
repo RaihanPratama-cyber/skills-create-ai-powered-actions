@@ -23,6 +23,7 @@ jobs:
           joke: ${{ github.event.comment.body }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Update comment
+        if: ${{ fromJSON(steps.rate-joke.outputs.result).is_joke }}
         uses: peter-evans/create-or-update-comment@v5
         with:
           comment-id: ${{ github.event.comment.id }}
@@ -35,4 +36,5 @@ jobs:
             > ${{ github.event.comment.body }}
 
             **AI Analysis:**
-            ${{ steps.rate-joke.outputs.result }}
+            - Rating: ${{ fromJSON(steps.rate-joke.outputs.result).rating }}/10
+            - Feedback: ${{ fromJSON(steps.rate-joke.outputs.result).feedback }}
